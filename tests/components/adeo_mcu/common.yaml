@@ -1,0 +1,12 @@
+adeo_mcu:
+  id: adeo_mcu_hub
+
+light:
+  - platform: adeo_mcu
+    name: Ceiling Light
+    adeo_mcu_id: adeo_mcu_hub
+
+fan:
+  - platform: adeo_mcu
+    name: Ceiling Fan
+    adeo_mcu_id: adeo_mcu_hub
