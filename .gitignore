@@ -9,6 +9,9 @@ venv/
 .esphome/
 *.bin
 
+# Local secrets (keep secrets.yaml.example tracked)
+secrets.yaml
+
 # Editors / OS
 .vscode/
 .idea/

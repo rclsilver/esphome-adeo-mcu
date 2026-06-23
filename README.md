@@ -69,6 +69,10 @@ fan:
 The UART bus **must** define both `tx_pin` and `rx_pin` (the protocol is
 bidirectional) and run at **115200 baud**.
 
+A complete, ready-to-flash configuration (WiFi, API, OTA, web server, secrets)
+is available in [`examples/ceiling-fan.yaml`](examples/ceiling-fan.yaml), with a
+matching [`examples/secrets.yaml.example`](examples/secrets.yaml.example).
+
 ### Configuration variables
 
 #### `adeo_mcu` (hub)

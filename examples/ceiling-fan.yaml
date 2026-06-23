@@ -1,0 +1,78 @@
+# Complete example configuration for the esphome-adeo-mcu component.
+#
+# This drives an Adeo ceiling fan + light (Leroy Merlin) through its WiFi
+# dongle (SK-WVFC-ESP, ESP32-C3) re-flashed with ESPHome.
+#
+# Copy this file, adjust the names/pins to your setup, and provide the values
+# referenced with `!secret` in a neighbouring `secrets.yaml` (see
+# `secrets.yaml.example`).
+
+esphome:
+  name: ceiling-fan
+
+esp32:
+  board: esp32-c3-devkitm-1
+  framework:
+    type: esp-idf
+
+wifi:
+  fast_connect: on
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+
+  # Enable fallback hotspot (captive portal) in case wifi connection fails
+  ap:
+    ssid: "ceiling-fan fallback"
+    password: !secret ap_password
+
+captive_portal:
+
+# Enable Home Assistant API
+api:
+  encryption:
+    key: !secret api_encryption_key
+
+ota:
+  - platform: esphome
+    password: !secret ota_password
+
+web_server:
+  port: 80
+
+# Pull the component straight from GitHub. For local development, replace this
+# with a local source pointing at the cloned repository, e.g.:
+#   external_components:
+#     - source:
+#         type: local
+#         path: ../esphome-adeo-mcu/components
+external_components:
+  - source: github://rclsilver/esphome-adeo-mcu
+    components: [adeo_mcu]
+
+logger:
+  level: DEBUG
+  # Keep ESPHome logs on UART0 (GPIO20/21) so they don't collide with the MCU
+  # link on GPIO6/7.
+  hardware_uart: UART0
+
+uart:
+  id: mcu_uart
+  rx_pin: GPIO6
+  tx_pin: GPIO7
+  baud_rate: 115200
+
+adeo_mcu:
+  id: adeo
+  uart_id: mcu_uart
+
+light:
+  - platform: adeo_mcu
+    name: "Ceiling Light"
+    adeo_mcu_id: adeo
+    restore_mode: RESTORE_DEFAULT_OFF
+
+fan:
+  - platform: adeo_mcu
+    name: "Ceiling Fan"
+    adeo_mcu_id: adeo
+    restore_mode: RESTORE_DEFAULT_OFF
