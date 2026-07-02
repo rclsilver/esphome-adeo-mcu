@@ -32,6 +32,10 @@ plain 4-pin header:
 > ⚠️ **Never plug the dongle into a computer's USB port.** The port's 5 V would
 > destroy the ESP32-C3, whose rail is 3.3 V.
 
+## Supported devices
+- Inspire Siroco + (confirmed by [@rclsilver](https://github.com/rclsilver))
+- Inspire Aruba + (confirmed by [@dbozec](https://github.com/dbozec/))
+
 ## Installation
 
 ```yaml
